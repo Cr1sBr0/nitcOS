@@ -1,0 +1,36 @@
+cd $HOME/myexpos/xfs-interface
+./xfs-interface
+
+
+
+cd $HOME/myexpos/xsm
+./xsm
+
+
+cd $HOME/myexpos/spl
+./spl $HOME/myexpos/spl/spl_progs/oddnos.spl
+
+
+cd $HOME/myexpos/expl
+./expl expl_progs/init.expl
+
+
+ load --init $HOME/myexpos/expl/expl_progs/login.xsm
+ load --exec  $HOME/myexpos/expl/expl_progs/pp2.xsm
+ load --int=timer $HOME/myexpos/spl/spl_progs/time.xsm
+ load --int=16 $HOME/myexpos/spl/spl_progs/int16.xsm
+load --module 5 $HOME/myexpos/spl/spl_prgs/MODULE5.xsm
+ load --os $HOME/myexpos/spl/spl_progs/ostart.xsm
+
+./xsm --debug --timer 0
+./xsm --timer 200
+
+ load --int=console $HOME/myexpos/spl/spl_progs/consoleint.xsm
+  load --int=disk $HOME/myexpos/spl/spl_progs/diskint.xsm
+Loads Console Interrupt routine to the recognised XFS disk blocks. 
+
+load --exec <pathname> 
+load --exhandler $HOME/myexpos/spl/spl_progs/exception.xsm
+dump --inodeusertable
+
+

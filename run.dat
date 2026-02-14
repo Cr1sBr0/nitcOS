@@ -1,0 +1,4 @@
+load --os $HOME/myexpos/spl/spl_progs/os_startup.xsm
+load --init $HOME/myexpos/expl/expl_progs/numbers.xsm
+load --idle $HOME/myexpos/expl/expl_progs/idle_prog.xsm
+
